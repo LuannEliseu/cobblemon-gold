@@ -4,7 +4,8 @@
   "minecraft": "1.21.1",
   "fabric": "0.19.5",
   "server": "pixelmon.luann.net.br",
-  "packUrl": "https://github.com/LuannEliseu/cobblemon-gold/releases/latest/download/manifest.json",
+  "packUrl": "http://pixelmon.luann.net.br:8090/manifest.json",
+  "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAElnc5pzXyGCd6uD+mVQrg3e6uGO5Uig7ee1z3moE7a07kDRbXRmov9Xxtid2ZLIpWMZZOj13Mx9eYcnPuErpf+A==",
   "include": ["mods", "config", "datapacks", "resourcepacks", "options.txt", "servers.dat"],
   "exclude": ["*.disabled", "mods/fabric-api-0.116.18-1.21.1.jar"],
   "once": ["options.txt", "servers.dat"]

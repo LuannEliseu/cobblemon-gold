@@ -6,5 +6,6 @@
 /options.txt
 /servers.dat
 *.exe
+*.pem
 bin/
 obj/

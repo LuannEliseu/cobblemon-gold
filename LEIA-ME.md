@@ -7,24 +7,29 @@
 
 Abra o `.exe` nesta pasta. Com `launcher.json` e `mods` ao lado, ele instala direto daqui, sem baixar o modpack.
 
-## Distribuir para os jogadores (GitHub Releases)
+## Distribuir para os jogadores (servidor neste PC)
 
-1. Gere o pacote em uma pasta vazia, fora do OneDrive (ocupa cerca de 1,1 GB):
-   `powershell -ExecutionPolicy Bypass -File launcher\empacotar.ps1 C:\pacote-novo`
-2. No GitHub, crie um repositório **público** e nele uma release (**Releases > Create a new release**, tag `v1`).
-3. Arraste **todos** os arquivos do pacote para a release, espere terminar e clique em **Publish release**.
-   Não renomeie nada: os nomes compridos são o código de verificação de cada arquivo.
-4. Grave o link no launcher:
-   `powershell -ExecutionPolicy Bypass -File launcher\compilar.ps1 -PackUrl https://github.com/LuannEliseu/cobblemon-gold/releases/latest/download/manifest.json`
-5. Envie aos jogadores só o `CobblemonGoldLauncher.exe`. Eles precisam do Minecraft Launcher oficial instalado.
+1. Gere o pacote: `powershell -ExecutionPolicy Bypass -File launcher\empacotar.ps1 $env:USERPROFILE\cobblemon-gold-pacote`
+2. Ligue o servidor de download: `powershell -ExecutionPolicy Bypass -File launcher\servidor.ps1`
+   Ele usa a porta TCP 8090 e no máximo 3 MB/s no total. Para mudar: `-MBporSegundo 5`.
+3. No roteador, redirecione a porta TCP 8090 para o IP deste PC na rede local.
+4. Compile e envie aos jogadores só o `.exe`: `powershell -ExecutionPolicy Bypass -File launcher\compilar.ps1`
 
-Qualquer outro servidor de arquivos HTTPS serve, desde que todos os arquivos fiquem juntos em links diretos.
+O PC e a janela do servidor precisam ficar ligados para os jogadores instalarem ou atualizarem.
 
 ## Atualizar o modpack
 
-Mude os arquivos aqui, gere um pacote novo e publique outra release (`v2`, `v3`...) com **todos** os arquivos dele.
-O link aponta sempre para a release mais recente, então não é preciso recompilar nem reenviar o `.exe`, a menos que
-o endereço do pacote mude. Os jogadores baixam só o que mudou ao clicar em JOGAR.
+Mude os arquivos aqui e gere o pacote de novo na mesma pasta. Não precisa parar o servidor nem reenviar o `.exe`,
+a menos que o endereço ou a chave mudem. Os jogadores baixam só o que mudou ao clicar em JOGAR.
+
+## Segurança
+
+- O pacote é assinado com `%USERPROFILE%\.cobblemon-gold\chave-privada.pem`, e o launcher recusa o que não tiver essa
+  assinatura. Guarde uma cópia da chave e **nunca a compartilhe**. Em outro PC, `launcher-cli chave` cria uma chave
+  nova, e aí é preciso trocar `publicKey` no `launcher.json`, recompilar e reenviar o `.exe`.
+- O servidor só lê a pasta do pacote, só aceita GET e limita conexões, pedidos e banda.
+
+## Regras de atualização
 
 - Mods, resource packs e datapacks retirados do pacote são apagados do PC do jogador. Os que ele adicionou ficam.
 - As configs só são trocadas quando mudam no pacote.

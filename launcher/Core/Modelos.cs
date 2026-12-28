@@ -14,6 +14,8 @@ public sealed class PackConfig
     public string Server { get; set; } = "";
     /// <summary>URL do manifest.json hospedado. Vazio = só funciona com a pasta do modpack ao lado do .exe.</summary>
     public string PackUrl { get; set; } = "";
+    /// <summary>Chave pública que confere a assinatura do pacote baixado.</summary>
+    public string PublicKey { get; set; } = "";
     public List<string> Include { get; set; } = [];
     public List<string> Exclude { get; set; } = [];
     /// <summary>Arquivos do jogador: instalados só se ainda não existirem.</summary>

@@ -5,12 +5,12 @@ $ErrorActionPreference = 'Stop'
 $raiz = Split-Path $PSScriptRoot
 $obj = Join-Path $env:TEMP 'cobblemon-gold-launcher'
 if ($PackUrl) {
-    if ($PackUrl -notmatch '^(https://|http://127\.0\.0\.1[:/])\S+/manifest\.json$') { throw 'Use um link https:// que termine em /manifest.json' }
+    if ($PackUrl -notmatch '^https?://\S+/manifest\.json$') { throw 'Use um link que termine em /manifest.json' }
     [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
     $c = New-Object Net.WebClient
     $c.Encoding = [Text.Encoding]::UTF8
     $m = $c.DownloadString($PackUrl) | ConvertFrom-Json
-    if (-not $m.files) { throw 'O link abriu, mas o conteúdo não é o manifest.json do modpack.' }
+    if (-not $m.signature) { throw 'O link abriu, mas o conteúdo não é o manifest.json do modpack.' }
     $cfg = Join-Path $raiz 'launcher.json'
     $novo = [IO.File]::ReadAllText($cfg) -replace '("packUrl":\s*)"[^"]*"', ('$1"' + $PackUrl.Replace('$', '$$') + '"')
     [IO.File]::WriteAllText($cfg, $novo)

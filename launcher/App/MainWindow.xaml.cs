@@ -34,7 +34,7 @@ public partial class MainWindow : Window
         {
             using var r = new StreamReader(typeof(MainWindow).Assembly.GetManifestResourceStream("launcher.json")!);
             _pack = Json.Parse<PackConfig>(r.ReadToEnd());
-            if (_pack.PackUrl != "") _source = new HttpSource(_pack.PackUrl);
+            if (_pack.PackUrl != "") _source = new HttpSource(_pack.PackUrl, _pack.PublicKey);
         }
 
         var totalGb = (int)Math.Round(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1073741824.0);

@@ -1,7 +1,6 @@
 using System.IO.Compression;
 using System.IO.Enumeration;
 using System.Security.Cryptography;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 
 namespace LauncherGold;
@@ -30,12 +29,12 @@ public static class Net
 }
 
 /// <summary>Pacote hospedado: manifest.json e, na mesma pasta, um arquivo por hash.</summary>
-public sealed class HttpSource(string manifestUrl) : IPackSource
+public sealed class HttpSource(string manifestUrl, string publicKey) : IPackSource
 {
     readonly Uri _manifest = new(manifestUrl);
 
     public async Task<Manifest> LoadAsync(CancellationToken ct) =>
-        Json.Parse<Manifest>(await Net.Http.GetStringAsync(_manifest, ct));
+        SignedManifest.Open(await Net.Http.GetStringAsync(_manifest, ct), publicKey);
 
     public async Task<Stream> OpenAsync(PackFile file, CancellationToken ct)
     {
@@ -100,12 +99,14 @@ public static class Packer
     /// <summary>Gera a pasta para hospedar: manifest.json, um arquivo por hash e um zip com os pequenos.</summary>
     public static async Task<Manifest> PackAsync(string packDir, string outDir, CancellationToken ct = default)
     {
-        if (Directory.Exists(outDir) && Directory.EnumerateFileSystemEntries(outDir).Any())
-            throw new LauncherException($"A pasta de saída precisa estar vazia: {outDir}");
+        // Pode ser a pasta que já está no ar: arquivos têm o hash no nome, e o manifesto é trocado por último.
+        if (Directory.Exists(outDir) && !File.Exists(Path.Combine(outDir, "manifest.json")) && Directory.EnumerateFileSystemEntries(outDir).Any())
+            throw new LauncherException($"A pasta de saída tem outros arquivos: {outDir}");
         Directory.CreateDirectory(outDir);
         var m = await new FolderSource(packDir).LoadAsync(ct);
 
         var zipTmp = Path.Combine(outDir, "bundle.tmp");
+        File.Delete(zipTmp);
         using (var zip = ZipFile.Open(zipTmp, ZipArchiveMode.Create))
         {
             var done = new HashSet<string>();
@@ -115,14 +116,19 @@ public static class Packer
                 if (!done.Add(f.Sha256)) continue;
                 var src = Path.Combine(packDir, f.Path);
                 if (f.Bundled) zip.CreateEntryFromFile(src, f.Sha256);
-                else File.Copy(src, Path.Combine(outDir, f.Sha256));
+                else if (!File.Exists(Path.Combine(outDir, f.Sha256)))
+                {
+                    var tmp = Path.Combine(outDir, "copia.tmp");
+                    File.Copy(src, tmp, overwrite: true);
+                    File.Move(tmp, Path.Combine(outDir, f.Sha256));
+                }
             }
         }
         string hash;
         await using (var s = File.OpenRead(zipTmp)) hash = Convert.ToHexStringLower(await SHA256.HashDataAsync(s, ct));
         m.Bundle = new PackFile { Path = "bundle.zip", Sha256 = hash, Size = new FileInfo(zipTmp).Length };
-        File.Move(zipTmp, Path.Combine(outDir, hash));
-        await File.WriteAllTextAsync(Path.Combine(outDir, "manifest.json"), JsonSerializer.Serialize(m, Json.Options), ct);
+        File.Move(zipTmp, Path.Combine(outDir, hash), overwrite: true);
+        Json.WriteAtomic(Path.Combine(outDir, "manifest.json"), SignedManifest.Sign(m));
         return m;
     }
 }
