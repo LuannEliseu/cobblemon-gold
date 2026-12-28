@@ -11,7 +11,7 @@ Abra o `.exe` nesta pasta. Com `launcher.json` e `mods` ao lado, ele instala dir
 
 1. Gere o pacote: `powershell -ExecutionPolicy Bypass -File launcher\empacotar.ps1 $env:USERPROFILE\cobblemon-gold-pacote`
 2. Ligue o servidor de download: `powershell -ExecutionPolicy Bypass -File launcher\servidor.ps1`
-   Ele usa a porta TCP 8090 e no máximo 3 MB/s no total. Para mudar: `-MBporSegundo 5`.
+   Ele usa a porta TCP 8090 e no máximo 10 MB/s no total. Para mudar: `-MBporSegundo 5`.
 3. No roteador, redirecione a porta TCP 8090 para o IP deste PC na rede local.
 4. Compile e envie aos jogadores só o `.exe`: `powershell -ExecutionPolicy Bypass -File launcher\compilar.ps1`
 
