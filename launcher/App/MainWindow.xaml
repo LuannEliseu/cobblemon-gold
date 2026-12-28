@@ -1,0 +1,88 @@
+<Window x:Class="LauncherGold.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cobblemon Gold Launcher" Width="1000" Height="580" ResizeMode="CanMinimize"
+        WindowStyle="None" WindowStartupLocation="CenterScreen" Background="#14130F"
+        FontFamily="Segoe UI" FontSize="14" Foreground="#F5F1E6" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="Botao" TargetType="Button">
+      <Setter Property="Foreground" Value="#F5F1E6" />
+      <Setter Property="Background" Value="#2C2A24" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}"
+                    BorderThickness="2" BorderBrush="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.85" /></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#F5F1E6" /></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.45" /></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#F5F1E6" />
+      <Setter Property="Margin" Value="0,0,0,12" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="104" /></Grid.RowDefinitions>
+    <Image Source="Assets/fundo.jpg" Stretch="UniformToFill" VerticalAlignment="Center" />
+
+    <Grid Background="Transparent" MouseLeftButtonDown="Arrastar">
+      <Image Source="Assets/titulo.png" Width="460" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="28,28,0,0" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,12,0">
+        <Button Style="{StaticResource Botao}" Content="—" Width="38" Height="34" Padding="0" Margin="0,0,6,0"
+                Click="Minimizar" AutomationProperties.Name="Minimizar" />
+        <Button Style="{StaticResource Botao}" Content="✕" Width="38" Height="34" Padding="0"
+                Click="Fechar" AutomationProperties.Name="Fechar" />
+      </StackPanel>
+      <Border Background="#E614130F" CornerRadius="4" Padding="12,7" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="28,0,0,20">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="Luz" Width="10" Height="10" Fill="#8A857A" Margin="0,1,8,0" />
+          <TextBlock x:Name="Servidor" Text="Consultando servidor..." />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border x:Name="Painel" Visibility="Collapsed" Background="#F514130F" CornerRadius="6" Width="370" Padding="22,20"
+            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,16">
+      <StackPanel>
+        <TextBlock Text="Opções" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,14" />
+        <DockPanel Margin="0,0,0,4">
+          <TextBlock x:Name="RamTexto" DockPanel.Dock="Right" FontWeight="SemiBold" Foreground="#FFC933" />
+          <TextBlock Text="Memória para o jogo" />
+        </DockPanel>
+        <Slider x:Name="Ram" Minimum="4" IsSnapToTickEnabled="True" TickFrequency="1" SmallChange="1" LargeChange="2"
+                Margin="0,0,0,16" ValueChanged="RamMudou" AutomationProperties.Name="Memória para o jogo" />
+        <CheckBox x:Name="Entrar" Content="Entrar direto no servidor" Click="OpcaoMudou" />
+        <CheckBox x:Name="FecharDepois" Content="Fechar esta janela ao abrir o jogo" Click="OpcaoMudou" />
+        <Grid Margin="0,6,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="10" /><ColumnDefinition /></Grid.ColumnDefinitions>
+          <Button Style="{StaticResource Botao}" Content="Abrir pasta" Click="AbrirPasta" />
+          <Button x:Name="Verificar" Grid.Column="2" Style="{StaticResource Botao}" Content="Verificar arquivos" Padding="6,10" Click="VerificarArquivos" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" Margin="28,0,24,0">
+      <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center" Margin="0,0,28,0">
+        <TextBlock x:Name="Status" Text="Pronto para jogar." TextWrapping="Wrap" MaxHeight="60" TextTrimming="CharacterEllipsis" />
+        <ProgressBar x:Name="Barra" Height="8" Margin="0,10,0,0" Maximum="1" Foreground="#FFC933" Background="#2C2A24"
+                     BorderThickness="0" Visibility="Hidden" AutomationProperties.Name="Progresso da instalação" />
+      </StackPanel>
+      <Button Grid.Column="1" Style="{StaticResource Botao}" Content="Opções" Height="56" Margin="0,0,12,0" Click="AlternarOpcoes" />
+      <Button x:Name="Jogar" Grid.Column="2" Style="{StaticResource Botao}" Content="JOGAR" Width="200" Height="56" FontSize="22"
+              FontWeight="Bold" Background="#FFC933" Foreground="#14130F" Click="JogarClick" IsDefault="True" />
+    </Grid>
+  </Grid>
+</Window>

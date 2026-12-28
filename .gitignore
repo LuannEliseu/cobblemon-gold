@@ -1,0 +1,10 @@
+# O modpack vai nas releases, não no código
+/mods/
+/config/
+/datapacks/
+/resourcepacks/
+/options.txt
+/servers.dat
+*.exe
+bin/
+obj/

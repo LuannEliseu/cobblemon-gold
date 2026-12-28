@@ -1,0 +1,11 @@
+{
+  "id": "cobblemon-gold",
+  "name": "Cobblemon Gold",
+  "minecraft": "1.21.1",
+  "fabric": "0.19.5",
+  "server": "pixelmon.luann.net.br",
+  "packUrl": "https://github.com/LuannEliseu/cobblemon-gold/releases/latest/download/manifest.json",
+  "include": ["mods", "config", "datapacks", "resourcepacks", "options.txt", "servers.dat"],
+  "exclude": ["*.disabled", "mods/fabric-api-0.116.18-1.21.1.jar"],
+  "once": ["options.txt", "servers.dat"]
+}
