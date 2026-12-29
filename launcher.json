@@ -8,5 +8,10 @@
   "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAElnc5pzXyGCd6uD+mVQrg3e6uGO5Uig7ee1z3moE7a07kDRbXRmov9Xxtid2ZLIpWMZZOj13Mx9eYcnPuErpf+A==",
   "include": ["mods", "config", "datapacks", "resourcepacks", "options.txt", "servers.dat"],
   "exclude": ["*.disabled", "mods/fabric-api-0.116.18-1.21.1.jar"],
-  "once": ["options.txt", "servers.dat"]
+  "once": ["options.txt", "servers.dat"],
+  "links": {
+    "mods/sable-fabric-1.21.1-2.0.6.jar": "https://cdn.modrinth.com/data/T9PomCSv/versions/OLG7vDD6/sable-fabric-1.21.1-2.0.6.jar",
+    "resourcepacks/create-1.21.1-6.0.10.jar": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+    "resourcepacks/create-aeronautics-bundled-1.21.1-1.3.2.jar": "https://cdn.modrinth.com/data/oWaK0Q19/versions/44pLdPGg/create-aeronautics-bundled-1.21.1-1.3.2.jar"
+  }
 }

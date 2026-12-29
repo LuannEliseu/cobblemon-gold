@@ -104,6 +104,8 @@ public static class Packer
             throw new LauncherException($"A pasta de saída tem outros arquivos: {outDir}");
         Directory.CreateDirectory(outDir);
         var m = await new FolderSource(packDir).LoadAsync(ct);
+        foreach (var path in m.Pack.Links.Keys)
+            if (!m.Files.Any(f => f.Path == path)) throw new LauncherException($"\"{path}\" está em links, mas não está no modpack.");
 
         var zipTmp = Path.Combine(outDir, "bundle.tmp");
         File.Delete(zipTmp);
@@ -112,6 +114,12 @@ public static class Packer
             var done = new HashSet<string>();
             foreach (var f in m.Files)
             {
+                // O servidor responde com um desvio; o hash assinado garante que chegou o arquivo certo.
+                if (m.Pack.Links.TryGetValue(f.Path, out var url))
+                {
+                    Json.WriteAtomic(Path.Combine(outDir, f.Sha256 + ".url"), url);
+                    continue;
+                }
                 f.Bundled = f.Size < BundleLimit;
                 if (!done.Add(f.Sha256)) continue;
                 var src = Path.Combine(packDir, f.Path);

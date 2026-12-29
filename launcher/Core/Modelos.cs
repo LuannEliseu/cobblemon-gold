@@ -20,6 +20,8 @@ public sealed class PackConfig
     public List<string> Exclude { get; set; } = [];
     /// <summary>Arquivos do jogador: instalados só se ainda não existirem.</summary>
     public List<string> Once { get; set; } = [];
+    /// <summary>Arquivos que o jogador baixa da página oficial, e não deste servidor: caminho -> endereço.</summary>
+    public Dictionary<string, string> Links { get; set; } = [];
 }
 
 public sealed class PackFile

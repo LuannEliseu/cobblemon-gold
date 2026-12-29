@@ -61,6 +61,9 @@ app.Run(async c =>
     if (!HttpMethods.IsGet(c.Request.Method)) { c.Response.StatusCode = 405; return; }
     if (!Regex.IsMatch(nome, @"\A([0-9a-f]{64}|manifest\.json)\z")) { c.Response.StatusCode = 404; return; }
 
+    var desvio = Path.Combine(pasta, nome + ".url"); // escrito pelo empacotador
+    if (File.Exists(desvio)) { c.Response.Redirect((await File.ReadAllTextAsync(desvio)).Trim()); return; }
+
     FileStream f;
     try { f = new FileStream(Path.Combine(pasta, nome), FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 1, true); }
     catch (IOException) { c.Response.StatusCode = 404; return; }

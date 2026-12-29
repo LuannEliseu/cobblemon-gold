@@ -35,3 +35,5 @@ a menos que o endereço ou a chave mudem. Os jogadores baixam só o que mudou ao
 - As configs só são trocadas quando mudam no pacote.
 - `options.txt` e `servers.dat` só são instalados na primeira vez.
 - `exclude`, no `launcher.json`, lista o que não vai para os jogadores.
+- `links`, no `launcher.json`, lista arquivos que o jogador baixa direto da página oficial (Modrinth), e não deste PC.
+  Eles também precisam estar na pasta do modpack, para o launcher conferir se chegou o arquivo certo.
